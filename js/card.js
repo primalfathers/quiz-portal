@@ -7,8 +7,13 @@ async function downloadFullResults() {
     return;
   }
 
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert('PDF library not ready. Please refresh the page and try again.');
+    return;
+  }
+
   if (btn) {
-    btn.textContent = 'Generating...';
+    btn.textContent = 'Generating PDF...';
     btn.disabled = true;
   }
 
@@ -19,7 +24,15 @@ async function downloadFullResults() {
   const resultScreen = document.getElementById('screen-result');
   const bgColor = quizType === 'women' ? '#2a1a2e' : '#12202e';
   const archetypeKey = resultKey || 'result';
-  const fileName = `primal-${quizType}-${archetypeKey.toLowerCase()}-results.png`;
+  const fileName = `primal-${quizType}-${archetypeKey.toLowerCase()}-results.pdf`;
+
+  // Capture the full scrollable height of the page, not just the viewport
+  const fullHeight = Math.max(
+    resultScreen.scrollHeight,
+    document.body.scrollHeight,
+    document.documentElement.scrollHeight
+  );
+  const fullWidth = resultScreen.offsetWidth;
 
   try {
     const canvas = await html2canvas(resultScreen, {
@@ -28,21 +41,29 @@ async function downloadFullResults() {
       useCORS: true,
       allowTaint: true,
       logging: false,
-      width: resultScreen.scrollWidth,
-      height: resultScreen.scrollHeight,
-      windowWidth: resultScreen.scrollWidth,
+      width: fullWidth,
+      height: fullHeight,
+      windowWidth: fullWidth,
+      windowHeight: fullHeight,
+      scrollX: 0,
+      scrollY: 0,
     });
 
-    canvas.toBlob(blob => {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 'image/png');
+    const { jsPDF } = window.jspdf;
+    const imgData = canvas.toDataURL('image/png');
+
+    // A4 width in mm; height proportional to canvas
+    const pdfWidth = 210;
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: [pdfWidth, Math.max(pdfHeight, 297)],
+    });
+
+    pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+    pdf.save(fileName);
   } catch (err) {
     console.error('Download failed:', err);
     alert('Download failed. Please try again.');
