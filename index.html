@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover your Primal Archetype. 12 questions. See clearly what's happening in your relationship." />
+  <meta property="og:title" content="Primal Archetype Quiz | Primal Fathers" />
+  <meta property="og:description" content="12 questions. Discover your masculine or feminine archetype and what it reveals about your relationship." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quiz.primalfathers.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Primal Archetype Quiz | Primal Fathers</title>
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+  <link rel="preconnect" href="https://hook.eu2.make.com" />
+
+  <!-- ══════════════════════════════════════════
+       FACEBOOK PIXEL
+       Replace 1134913461448385 with your actual Pixel ID
+       Found in: Meta Business Suite → Events Manager → your pixel → Settings
+  ══════════════════════════════════════════ -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1134913461448385');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1134913461448385&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Facebook Pixel -->
+
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: LANDING
+  ══════════════════════════════════════════ -->
+  <div id="screen-landing" class="screen">
+    <div class="landing-logo">
+      <img src="logo.png" alt="Primal Fathers" class="landing-logo-img" />
+    </div>
+
+    <h1 class="landing-headline">Discover Your Dominant<br>Primal Archetype</h1>
+
+    <div class="landing-divider"></div>
+
+    <p class="landing-sub">
+      Understand its impact on your relationship.
+    </p>
+
+    <div class="choice-cards">
+      <button
+        class="choice-card choice-card-men"
+        onclick="startQuiz('men')"
+        aria-label="Take the Gentleman Test"
+      >
+        <div class="choice-card-brand">THE PRIMAL ASCENSION</div>
+        <div class="choice-card-icon choice-card-icon-men" aria-hidden="true">&#9651;</div>
+        <div class="choice-card-title">The Gentleman Test</div>
+        <div class="choice-card-sub">Discover your masculine Archetype, See clearly what's happening in your relationship</div>
+      </button>
+
+      <button
+        class="choice-card choice-card-women"
+        onclick="startQuiz('women')"
+        aria-label="Take the Lady Test"
+      >
+        <div class="choice-card-brand">PRIMAL FLOW</div>
+        <div class="choice-card-icon choice-card-icon-women" aria-hidden="true">&#9711;</div>
+        <div class="choice-card-title">The Lady Test</div>
+        <div class="choice-card-sub">Discover your feminine archetype and what it reveals about your relationship</div>
+      </button>
+    </div>
+
+    <p class="landing-footer-note">Takes 3-4 minutes &nbsp;&bull;&nbsp; No login required</p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: NAME CAPTURE (before quiz)
+  ══════════════════════════════════════════ -->
+  <div id="screen-name" class="screen">
+    <div class="name-gate-inner">
+
+      <div class="brand-wordmark-wrap">
+        <span class="brand-wordmark-icon" id="brand-icon" aria-hidden="true">&#9651;</span>
+        <span class="brand-wordmark" id="brand-wordmark">THE PRIMAL ASCENSION</span>
+      </div>
+
+      <h2 class="email-gate-headline">Before we begin...</h2>
+      <p class="email-gate-sub">What's your first name?</p>
+
+      <form class="email-gate-form" id="name-form" onsubmit="submitName(event)" novalidate>
+        <input
+          type="text"
+          id="input-first-name"
+          class="form-input"
+          placeholder="First name"
+          autocomplete="given-name"
+          required
+          aria-label="First name"
+          autofocus
+        />
+        <button type="submit" id="name-submit-btn" class="btn-submit">
+          Let's Go &rarr;
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: QUIZ
+  ══════════════════════════════════════════ -->
+  <div id="screen-quiz" class="screen">
+
+    <!-- Progress bar (fixed top) -->
+    <div class="progress-track" role="progressbar" aria-label="Quiz progress">
+      <div id="progress-bar"></div>
+    </div>
+
+    <!-- Milestone toast -->
+    <div id="milestone-toast" class="milestone-toast" aria-live="polite"></div>
+
+    <!-- Header row -->
+    <header class="quiz-header">
+      <span class="quiz-wordmark brand-wordmark" id="quiz-brand-wordmark">THE PRIMAL ASCENSION</span>
+      <span id="q-counter" aria-live="polite">Question 1 of 12</span>
+    </header>
+
+    <!-- Question + options -->
+    <main class="quiz-body">
+      <div id="question-emoji" class="question-emoji" aria-hidden="true"></div>
+      <p id="question-text" role="heading" aria-level="2"></p>
+      <div id="options-container" role="list"></div>
+    </main>
+
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: EMAIL GATE (after quiz)
+  ══════════════════════════════════════════ -->
+  <div id="screen-email" class="screen">
+    <div class="email-gate-inner">
+
+      <div class="brand-wordmark-wrap">
+        <span class="brand-wordmark-icon" id="email-brand-icon" aria-hidden="true">&#9651;</span>
+        <span class="brand-wordmark" id="email-brand-wordmark">THE PRIMAL ASCENSION</span>
+      </div>
+
+      <h2 class="email-gate-headline">Your result is ready.</h2>
+      <p class="email-gate-sub" id="email-gate-sub">
+        Where should we send your full archetype profile, <span id="email-name-display"></span>?
+      </p>
+
+      <form class="email-gate-form" id="email-form" onsubmit="submitEmail(event)" novalidate>
+        <input
+          type="email"
+          id="input-email"
+          class="form-input"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+          aria-label="Email address"
+          inputmode="email"
+        />
+        <button type="submit" id="email-submit-btn" class="btn-submit">
+          Unlock My Result
+        </button>
+      </form>
+
+      <p class="privacy-note">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6 1L2 2.5V6c0 2.209 1.791 4 4 4s4-1.791 4-4V2.5L6 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        No spam. Your result, nothing else.
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN: RESULT
+  ══════════════════════════════════════════ -->
+  <div id="screen-result" class="screen">
+
+    <!-- ── Result Hero ── -->
+    <section class="result-hero" aria-label="Your archetype result">
+      <div class="result-hero-inner">
+        <div class="result-brand-header">
+          <span class="result-brand-wordmark brand-wordmark" id="result-brand-wordmark">THE PRIMAL ASCENSION</span>
+        </div>
+        <span id="result-archetype-label"></span>
+        <h1 id="result-archetype-name"></h1>
+        <div class="result-divider" aria-hidden="true"></div>
+        <p id="result-tagline"></p>
+        <p id="result-shadow"></p>
+
+        <!-- Women-only: dynamic block -->
+        <div id="dynamic-block">
+          <p id="dynamic-name"></p>
+          <p id="his-pattern"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Content Sections ── -->
+    <div class="result-sections">
+
+      <article class="result-section">
+        <div class="result-section-title" id="s1-title"></div>
+        <div class="result-section-content" id="s1-content"></div>
+      </article>
+
+      <article class="result-section">
+        <div class="result-section-title" id="s2-title"></div>
+        <div class="result-section-content" id="s2-content"></div>
+      </article>
+
+      <article class="result-section">
+        <div class="result-section-title" id="s3-title"></div>
+        <div class="result-section-content" id="s3-content"></div>
+      </article>
+
+    </div>
+
+    <!-- ── Conversation Guide (women only) ── -->
+    <section id="conversation-guide" aria-label="Conversation guide">
+      <div class="guide-header">
+        <span class="guide-label">For Women</span>
+        <h2 id="guide-title"></h2>
+      </div>
+      <div id="guide-steps"></div>
+    </section>
+
+    <!-- ── CTA & Actions Block ── -->
+    <div class="result-actions">
+      <div class="cta-block">
+        <span id="cta-text"></span>
+        <span id="cta-sub"></span>
+        <a id="result-cta-btn" class="btn-cta" href="#" target="_blank" rel="noopener noreferrer"
+           onclick="trackPixel('CTAClicked')">
+          Watch the Video &rarr;
+        </a>
+
+        <button id="share-btn" class="btn-secondary" style="display:none; width:100%; margin-top:12px;"></button>
+
+        <div class="secondary-actions">
+          <button
+            id="download-card-btn"
+            class="btn-secondary"
+            onclick="downloadFullResults()"
+            aria-label="Download full results"
+          >
+            Download Results
+          </button>
+          <button
+            id="copy-link-btn"
+            class="btn-secondary"
+            onclick="copyShareLink()"
+            aria-label="Copy quiz link"
+          >
+            Share Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#screen-result -->
+
+
+  <!-- ── Scripts ─────────────────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="js/data-men.js?v=2"></script>
+  <script src="js/data-women.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/card.js?v=3"></script>
+
+</body>
+</html>
